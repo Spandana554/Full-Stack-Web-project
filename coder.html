@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Developer Portfolio</title>
+    <style>
+        /* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    min-height: 100vh;
+    background-image: url(nmb.webp); /* Set your background image here */
+    background-size: cover;
+    background-position: center;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+/* Left Navigation */
+.left-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100%;
+    background-color: #333;
+    padding: 20px;
+    color: white;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.left-nav h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.left-nav ul {
+    list-style: none;
+}
+
+.left-nav li {
+    margin: 15px 0;
+}
+
+.left-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    display: block;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.left-nav a:hover {
+    background-color: #007BFF;
+}
+
+/* Main Content Area */
+.content-area {
+    margin-left: 220px;
+    padding: 40px;
+    width: calc(100% - 220px); /* Ensures content area takes the remaining width */
+    overflow: hidden;
+}
+
+.content-section {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 40px;
+    margin-bottom: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.5s ease;
+}
+
+/* For visible sections */
+.content-section.active {
+    display: block;
+    transform: translateX(0);
+}
+
+/* Section Styles */
+#about {
+    background-color: #f9f9f9;
+    border-left: 5px solid #007BFF;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.1);
+    animation: slideIn 1s ease;
+}
+
+
+/* Skills Section */
+/* Skills Section */
+#skills {
+    background-color: #e2e2e2;
+    border-left: 5px solid #28a745;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.1);
+    padding: 40px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    animation: fadeIn 1s ease;
+}
+
+#skills h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Skills Container */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* Skill Box Styling */
+.skill-box {
+    width: 45%;
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Hover Effect for Skill Boxes */
+.skill-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Skill Title */
+.skill-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #333;
+    text-align: center;
+}
+
+/* Skill Description */
+.skill-box p {
+    font-size: 1rem;
+    color: #666;
+    text-align: center;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+    .skill-box {
+        width: 100%;
+    }
+}
+
+
+
+/* Education Section */
+#education {
+    background-color: #e9f7fc;
+    border-left: 5px solid #dc3545;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.1);
+    animation: slideUp 1s ease;
+}
+
+/* Education Title */
+#education h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Education List */
+.education-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* Education List Item */
+.education-list li {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effect for Education List Item */
+.education-list li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Education Description Text */
+.education-list li p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .education-list li {
+        padding: 15px;
+    }
+}
+
+
+/* Projects Section */
+#projects {
+    background-color: #fff3cd;
+    border-left: 5px solid #ffc107;
+    box-shadow: 0 4px 10px rgba(255, 193, 7, 0.1);
+    animation: slideInFromLeft 1s ease;
+    padding: 40px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+}
+
+/* Projects Title */
+#projects h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Projects Container */
+.projects-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* Project Card Styling */
+.project-card {
+    width: 45%;
+    margin-bottom: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Project Info Container */
+.project-info {
+    padding: 20px;
+    background-color: #fff;
+    transition: background-color 0.3s ease;
+}
+
+/* Project Info Title */
+.project-info h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Project Info Description */
+.project-info p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Hover Effects for Project Cards */
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.project-card:hover .project-info {
+    background-color: #28a745;
+    color: white;
+}
+
+.project-card:hover img {
+    opacity: 0.8;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+    .project-card {
+        width: 100%;
+    }
+}
+
+/* Experience Section */
+#experience {
+    background-color: #d4edda;
+    border-left: 5px solid #17a2b8;
+    box-shadow: 0 4px 10px rgba(23, 162, 184, 0.1);
+    animation: fadeIn 1s ease;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+/* Experience Title */
+#experience h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+/* Timeline Container */
+.timeline-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* Timeline Item */
+.timeline-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+/* Timeline Icon */
+.timeline-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #007bff;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    position: absolute;
+    left: -25px;
+    top: 10px;
+}
+
+/* Timeline Content */
+.timeline-content {
+    margin-left: 70px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Timeline Date */
+.timeline-date {
+    font-size: 1rem;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+/* Timeline Description */
+.timeline-description {
+    font-size: 1rem;
+    color: #333;
+}
+
+/* Hover Effect on Timeline Item */
+.timeline-item:hover .timeline-content {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.timeline-item:hover .timeline-icon {
+    background-color: #28a745;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .timeline-container {
+        padding-left: 20px;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .timeline-content {
+        margin-left: 0;
+    }
+
+    .timeline-icon {
+        left: 0;
+        top: 0;
+    }
+}
+
+
+#certifications {
+    background-color: #f8d7da;
+    border-left: 5px solid #6c757d;
+    box-shadow: 0 4px 10px rgba(108, 117, 125, 0.1);
+    animation: slideIn 1s ease;
+}
+
+#services {
+    background-color: #d1ecf1;
+    border-left: 5px solid #007bff;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.1);
+    animation: slideUp 1s ease;
+}
+
+#contact {
+    background-color: #f1f1f1;
+    border-left: 5px solid #28a745;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.1);
+    animation: slideInFromLeft 1s ease;
+}
+
+/* Section Titles */
+h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* Hover Effects */
+.content-section:hover {
+    transform: translateX(10px);
+}
+
+/* Animation Keyframes */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+    </style>
+</head>
+<body>
+<h1> Hi! I'm N.R.Narayan Murthy</h1>
+<p>Founder of Infosys</p>
+    <!-- Left Navigation -->
+    <div class="left-nav">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="#" id="aboutBtn">About Me</a></li>
+            <li><a href="#" id="skillsBtn">Skills</a></li>
+            <li><a href="#" id="educationBtn">Education</a></li>
+            <li><a href="#" id="projectsBtn">Projects</a></li>
+            <li><a href="#" id="experienceBtn">Experience</a></li>
+            <li><a href="#" id="certificationsBtn">Certifications</a></li>
+            <li><a href="#" id="servicesBtn">Services Offered</a></li>
+            <li><a href="#" id="contactBtn">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+        <!-- About Me Section -->
+        <section id="about" class="content-section">
+            <h2>About Me</h2>
+            <p>IHello! I’m Narayana Murthy, the founder of Infosys and a firm believer in the power of technology to transform lives and businesses. Born on August 20, 1946, in Shidlaghatta, Karnataka, my journey has been shaped by a passion for innovation, a commitment to ethical leadership, and a vision to position India as a global leader in IT services. Over the decades, I have worked to create opportunities, empower talent, and drive sustainable development through technology.
+
+                </p>
+        </section>
+
+        <!-- Skills Section -->
+        <!-- Skills Section -->
+        <section id="skills" class="content-section">
+            <h2>Skills</h2>
+            <div class="skills-container">
+                <!-- Skill 1: Software Development -->
+                <div class="skill-box">
+                    <h3>Software Development</h3>
+                    <p>Expertise in system architecture, designing scalable software solutions, and knowledge of languages like C, Java, and Python.</p>
+                </div>
+        
+                <!-- Skill 2: Technology Leadership -->
+                <div class="skill-box">
+                    <h3>Technology Leadership</h3>
+                    <p>Leadership in guiding large teams, advocating for agile methodologies, and adopting emerging technologies.</p>
+                </div>
+        
+                <!-- Skill 3: Enterprise Solutions -->
+                <div class="skill-box">
+                    <h3>Enterprise Solutions</h3>
+                    <p>Designing software solutions for enterprises, especially in industries like finance, retail, and manufacturing.</p>
+                </div>
+        
+                <!-- Skill 4: Business Intelligence & Data Analytics -->
+                <div class="skill-box">
+                    <h3>Business Intelligence & Data Analytics</h3>
+                    <p>Using data analytics tools to drive business decisions and offer insights into growth strategies.</p>
+                </div>
+        
+                <!-- Skill 5: Cloud Computing & IT Infrastructure -->
+                <div class="skill-box">
+                    <h3>Cloud Computing & IT Infrastructure</h3>
+                    <p>Proficient in cloud platforms like AWS, Azure, and Google Cloud for cloud-based solutions and migrations.</p>
+                </div>
+        
+                <!-- Skill 6: Software Quality & Testing -->
+                <div class="skill-box">
+                    <h3>Software Quality & Testing</h3>
+                    <p>Ensuring software quality using testing methods like unit testing, integration testing, and CI/CD pipelines.</p>
+                </div>
+        
+                <!-- Skill 7: Project Management -->
+                <div class="skill-box">
+                    <h3>Project Management</h3>
+                    <p>Expert in Agile, Scrum, and managing large-scale software development projects to deliver on time.</p>
+                </div>
+        
+                <!-- Skill 8: Security & Data Protection -->
+                <div class="skill-box">
+                    <h3>Security & Data Protection</h3>
+                    <p>Strong understanding of cybersecurity and data protection principles in software design.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Education Section -->
+        <section id="education" class="content-section">
+            <h2>Education</h2>
+            <ul class="education-list">
+                <li>
+                    <strong >Completed schooling at The Bishop Cottons Boys' School in Bangalore, Karnataka</strong> 
+                </li>
+                <li>
+                    <strong >Bachelor’s Degree in Electrical Engineering from the National Institute of Engineering, Mysore (1967)</strong> 
+                </li>
+                <li>
+                    <strong>Master’s Degree in Electrical Engineering from the Indian Institute of Technology, Kanpur (1969).</strong>
+                </li>
+            </ul>
+        </section>
+        
+
+        <!-- Projects Section -->
+        <section id="projects" class="content-section">
+            <h2>Projects</h2>
+            <div class="projects-container">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>Building Infosys</h3>
+                        <p>Founded Infosys in 1981 with a small team and an initial investment of INR 10,000. Today, it is a global leader in IT consulting and services with a presence in over 50 countries.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>Pioneering the Global Delivery Model</h3>
+                        <p>Revolutionized the IT services industry by introducing the Global Delivery Model, enabling seamless collaboration across geographies.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>Corporate Governance and Value Systems</h3>
+                        <p>Implemented robust governance policies, setting benchmarks for ethical practices in Indian and global enterprises.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- Experience Section -->
+        <section id="experience" class="content-section">
+            <h2>Experience</h2>
+            <div class="timeline-container">
+                <!-- Experience 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <span>1</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Founder & Chairman Emeritus, Infosys (1981 - Present)</h3>
+                        <p class="timeline-date">1981 - Present</p>
+                        <p class="timeline-description">
+                            Led Infosys from its inception to become a billion-dollar enterprise, known for its innovation and customer-first approach.
+                        </p>
+                    </div>
+                </div>
+        
+                <!-- Experience 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <span>2</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Software Architect and Innovator</h3>
+                        
+                        <p class="timeline-description">
+                            Known for strong belief in technology innovation.
+                        </p>
+                    </div>
+                </div>
+        
+                <!-- Experience 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <span>3</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Advocate for Digital Transformation</h3>
+                        <p class="timeline-description">
+                            Been an advocate for digital transformation in the IT sector.
+                        </p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <span>4</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Mentor for Other IT and Software Companies</h3>
+                        <p class="timeline-date">Feb 2017 - Dec 2019</p>
+                        <p class="timeline-description">
+                            In addition to direct contributions to Infosys, I have been a mentor to several startups and has provided valuable advice to other Indian IT companies looking to grow and scale their operations globally.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="content-section">
+            <h2>Certifications</h2>
+            <ul>
+                <li>Padma Bhushan (2008) and Padma Shri (2000) was awarded by The Government of India</li>
+                <li>Legion of Honour (2008)</li>
+                <li>E&Y Entrepreneur of the Year (2003)</li>
+                <li>Business Leader of the Year (2005)</li>
+                <li>Father of the Indian IT Industry</li>
+                <li>Honorary Doctorates by various Universities </li>
+            </ul>
+        </section>
+
+        <!-- Services Offered Section -->
+        <section id="services" class="content-section">
+            <h2>Services Offered</h2>
+            <ul>
+                <li>Business Consulting: Sharing insights on building scalable, sustainable businesses</li>
+                <br>
+                <li>Leadership Workshops: Guiding aspiring leaders on ethical and visionary leadership</li>
+                <br>
+                <li>Technology Strategy: Advising organizations on leveraging IT for global competitiveness</li><br>
+                <li>Mentorship Programs: Helping entrepreneurs develop innovative solutions and business models</li>
+            </ul>
+        </section>
+        
+
+        <!-- Contact Section -->
+        <section id="contact" class="content-section">
+            <h2>Contact Information</h2>
+            <p>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
+        </section>
+    </div>
+
+    
+
+    <script src="script.js"></script>
+</body>
+</html>

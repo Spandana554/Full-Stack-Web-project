@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rashmi</title>
+    <style>
+        /* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    display: flex;
+    min-height: 100vh;
+    background-image: url(rsb1.jpeg); /* Set your background image here */
+    background-size: cover;
+    background-position: center;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+/* Left Navigation */
+.left-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200px;
+    height: 100%;
+    background-color: #333;
+    padding: 20px;
+    color: white;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.left-nav h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.left-nav ul {
+    list-style: none;
+}
+
+.left-nav li {
+    margin: 15px 0;
+}
+
+.left-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    display: block;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.left-nav a:hover {
+    background-color: #007BFF;
+}
+
+/* Main Content Area */
+.content-area {
+    margin-left: 220px;
+    padding: 40px;
+    width: calc(100% - 220px); /* Ensures content area takes the remaining width */
+    overflow: hidden;
+}
+
+.content-section {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 40px;
+    margin-bottom: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.5s ease;
+}
+
+/* For visible sections */
+.content-section.active {
+    display: block;
+    transform: translateX(0);
+}
+
+/* Section Styles */
+#about {
+    background-color: #f9f9f9;
+    border-left: 5px solid #007BFF;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.1);
+    animation: slideIn 1s ease;
+}
+#about p{
+    font-size: 20px;
+}
+
+/* Skills Section */
+/* Skills Section */
+#skills {
+    background-color: #e2e2e2;
+    border-left: 5px solid #28a745;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.1);
+    padding: 40px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    animation: fadeIn 1s ease;
+}
+
+#skills h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Skills Container */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* Skill Box Styling */
+.skill-box {
+    width: 45%;
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Hover Effect for Skill Boxes */
+.skill-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Skill Title */
+.skill-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #333;
+    text-align: center;
+}
+
+/* Skill Description */
+.skill-box p {
+    font-size: 1rem;
+    color: #666;
+    text-align: center;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+    .skill-box {
+        width: 100%;
+    }
+}
+
+
+
+/* Education Section */
+#education {
+    background-color: #e9f7fc;
+    border-left: 5px solid #dc3545;
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.1);
+    animation: slideUp 1s ease;
+}
+
+/* Education Title */
+#education h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Education List */
+.education-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+/* Education List Item */
+.education-list li {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effect for Education List Item */
+.education-list li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Education Description Text */
+.education-list li p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .education-list li {
+        padding: 15px;
+    }
+}
+
+
+/* Projects Section */
+#projects {
+    background-color: #fff3cd;
+    border-left: 5px solid #ffc107;
+    box-shadow: 0 4px 10px rgba(255, 193, 7, 0.1);
+    animation: slideInFromLeft 1s ease;
+    padding: 40px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+}
+
+/* Projects Title */
+#projects h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Projects Container */
+.projects-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* Project Card Styling */
+.project-card {
+    width: 45%;
+    margin-bottom: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Project Info Container */
+.project-info {
+    padding: 20px;
+    background-color: #fff;
+    transition: background-color 0.3s ease;
+}
+
+/* Project Info Title */
+.project-info h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* Project Info Description */
+.project-info p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Hover Effects for Project Cards */
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.project-card:hover .project-info {
+    background-color: #28a745;
+    color: white;
+}
+
+.project-card:hover img {
+    opacity: 0.8;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+    .project-card {
+        width: 100%;
+    }
+}
+
+/* Experience Section */
+#experience {
+    background-color: #d4edda;
+    border-left: 5px solid #17a2b8;
+    box-shadow: 0 4px 10px rgba(23, 162, 184, 0.1);
+    animation: fadeIn 1s ease;
+    padding: 40px;
+    border-radius: 10px;
+}
+
+/* Experience Title */
+#experience h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+/* Timeline Container */
+.timeline-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* Timeline Item */
+.timeline-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+/* Timeline Icon */
+.timeline-icon {
+    width: 50px;
+    height: 50px;
+    background-color: #007bff;
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    position: absolute;
+    left: -25px;
+    top: 10px;
+}
+
+/* Timeline Content */
+.timeline-content {
+    margin-left: 70px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Timeline Date */
+.timeline-date {
+    font-size: 1rem;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+/* Timeline Description */
+.timeline-description {
+    font-size: 1rem;
+    color: #333;
+}
+
+/* Hover Effect on Timeline Item */
+.timeline-item:hover .timeline-content {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.timeline-item:hover .timeline-icon {
+    background-color: #28a745;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .timeline-container {
+        padding-left: 20px;
+    }
+
+    .timeline-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .timeline-content {
+        margin-left: 0;
+    }
+
+    .timeline-icon {
+        left: 0;
+        top: 0;
+    }
+}
+
+
+#certifications {
+    background-color: #f8d7da;
+    border-left: 5px solid #6c757d;
+    box-shadow: 0 4px 10px rgba(108, 117, 125, 0.1);
+    animation: slideIn 1s ease;
+}
+
+#services {
+    background-color: #d1ecf1;
+    border-left: 5px solid #007bff;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.1);
+    animation: slideUp 1s ease;
+}
+
+#contact {
+    background-color: #f1f1f1;
+    border-left: 5px solid #28a745;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.1);
+    animation: slideInFromLeft 1s ease;
+}
+
+/* Section Titles */
+h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* Hover Effects */
+.content-section:hover {
+    transform: translateX(10px);
+}
+
+/* Animation Keyframes */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInFromLeft {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Header and footer styling */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+}
+
+footer p {
+    font-size: 1rem;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Left Navigation -->
+    <div class="left-nav">
+        <h2>Hi!i'm Rashmi Sinha</h2>
+        <ul>
+            <li><a href="software.html">Back</a></li>
+            <li><a href="#" id="aboutBtn">About Me</a></li>
+            <li><a href="#" id="skillsBtn">Skills</a></li>
+            <li><a href="#" id="educationBtn">Education</a></li>
+            <li><a href="#" id="projectsBtn">Projects</a></li>
+            <li><a href="#" id="experienceBtn">Experience</a></li>
+            <li><a href="#" id="certificationsBtn">Certifications</a></li>
+            <li><a href="#" id="servicesBtn">Services Offered</a></li>
+            <li><a href="#" id="contactBtn">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area">
+        <!-- About Me Section -->
+        <section id="about" class="content-section">
+            <h2>About Me</h2>
+            <p>I am Rashmi Sinha, a visionary entrepreneur and business leader with a passion for innovation and technology. As the co-founder and former CEO of SlideShare, I have played a pivotal role in transforming the way professionals share knowledge and insights. With a background in cognitive psychology and user experience design, I have a unique ability to bridge the gap between technology and human behavior, creating products that resonate with users.
+
+
+                </p>
+        </section>
+
+        <!-- Skills Section -->
+        <!-- Skills Section -->
+        <section id="skills" class="content-section">
+            <h2>Skills</h2>
+            <div class="skills-container">
+                <!-- Skill 1: Software Development -->
+                <div class="skill-box">
+                    <h3>Entrepreneurship</h3>
+                    <p> Building and scaling startups, strategic planning, and business development.</p>
+                </div>
+        
+                <!-- Skill 2: Technology Leadership -->
+                <div class="skill-box">
+                    <h3>Product Design</h3>
+                    <p>Expertise in user experience (UX) and human-centered design.</p>
+                </div>
+        
+                <!-- Skill 3: Enterprise Solutions -->
+                <div class="skill-box">
+                    <h3>Leadership</h3>
+                    <p>Team building, mentoring, and fostering innovation.</p>
+                </div>
+        
+                <!-- Skill 4: Business Intelligence & Data Analytics -->
+                <div class="skill-box">
+                    <h3>Technology</h3>
+                    <p>Knowledge of web-based platforms, SaaS, and digital content sharing.</p>
+                </div>
+                
+            </div>
+        </section>
+        
+        <!-- Education Section -->
+        <section id="education" class="content-section">
+            <h2>Education</h2>
+            <ul class="education-list">
+                <li>
+                    <strong >Ph.D. in Cognitive Psychology – Brown University
+                        Graduated in 1998</strong> 
+                </li>
+                <li>
+                    <strong >Focused on human-computer interaction and cognitive science.</strong> 
+                </li>
+                <li>
+                    <strong>Master’s in Psychology – Allahabad University
+                        Graduated in 1993
+                        </strong>
+                </li>
+            </ul>
+        </section>
+        
+
+        <!-- Projects Section -->
+        <section id="projects" class="content-section">
+            <h2>Projects</h2>
+            <div class="projects-container">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>SlideShare</h3>
+                        <p> Co-founded SlideShare, a platform for sharing professional content such as presentations, documents, and infographics. Under my leadership, SlideShare grew to over 70 million users and was later acquired by LinkedIn.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-info">
+                        <h3>MindCanvas</h3>
+                        <p>Developed MindCanvas, an online tool for user research and feedback, blending psychology and technology to understand user preferences.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- Experience Section -->
+        <section id="experience" class="content-section">
+            <h2>Experience</h2>
+            <div class="timeline-container">
+                <!-- Experience 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <span>1</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Co-founder & CEO – SlideShare</h3>
+                        <p class="timeline-date">2006 – 2012</p>
+                        <p class="timeline-description">
+                            Led the development and growth of SlideShare into a globally recognized platform.
+                        </p>
+                    </div>
+                </div>
+        
+                <!-- Experience 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-icon">
+                        <span>2</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Founder – Uzanto Consulting</h3>
+                        <p class="timeline-date">2004 – 2006</p>
+                        <p class="timeline-description">
+                            Known for strong belief in technology innovation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="content-section">
+            <h2>Certifications</h2>
+            <ul>
+                <li>Cognitive Psychology Research Fellowship – Recognition during her Ph.D. at Brown University.</li><br>
+                <li>Certified User Experience Designer – Certification in UX design from a recognized institution (e.g., Nielsen Norman Group or IDEO).</li><br>
+                <li>Leadership in Digital Innovation Award – Honored for her contributions to the development of SlideShare.</li><br>
+                <li>LinkedIn Influencer Recognition – Awarded for thought leadership and impactful contributions in technology and entrepreneurship.</li>
+            </ul>
+        </section>
+
+        <!-- Services Offered Section -->
+        <section id="services" class="content-section">
+            <h2>Services Offered</h2>
+            <ul>
+                <li>Startup Consulting: Advising entrepreneurs on product development, scaling, and fundraising.</li>
+                <br>
+                <li>UX Design Consulting: Providing expertise in user experience and human-computer interaction.</li>
+                <br>
+                <li>Public Speaking: Keynotes on entrepreneurship, innovation, and user-centered design.</li><br>
+                <li>Workshops: Conducting sessions on product strategy and UX design.</li>
+            </ul>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="content-section">
+            <h2>Contact Rashmi Sinha</h2>
+            <p>
+                LinkedIn: <a href="https://www.linkedin.com/in/rashmisinha/" target="_blank">Rashmi Sinha on LinkedIn</a><br>
+                Twitter: <a href="https://twitter.com/rashmisinha" target="_blank">Follow Rashmi on Twitter</a><br>
+                SlideShare: <a href="https://www.slideshare.net/rashmisinha" target="_blank">Rashmi Sinha on SlideShare</a>
+            </p>
+        </section>
+        
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Candy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

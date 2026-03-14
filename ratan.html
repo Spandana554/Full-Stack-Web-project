@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+html{
+    scroll-behavior: smooth;
+}
+body {
+    background:#080808;
+    color: #fff;
+
+}
+
+/* Header and Navigation */
+#header {
+    width: 100%;
+    height:100vh;
+    background-image: url(rtb1.jpg);
+    background-size: cover;
+    background-position: center;
+}
+.header-text p{
+    font-size: 30px;
+    margin-top: 15px;
+}
+.container{
+    padding: 10px 10%;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: wrap;
+}
+nav ul li {
+    display: inline-block;
+    list-style: none;
+    margin: 10px 20px;
+}
+nav ul li a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    position: relative;
+}
+nav ul li a::after{
+    content: '';
+    width: 0%;
+    height: 3px;
+    background: #ff004f;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition:0.5s;
+}
+nav ul li a:hover::after {
+   width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(to right, #4CAF50, #2E7D32);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+.header-text{
+    margin-top: 20%;
+    font-size: 30px;
+}
+.header-text h1{
+    font-size: 60px;
+    margin-top: 20px;
+}
+#about{
+    padding: 80px 0;
+    color: #ababab;
+}
+.row{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.about-col-1{
+    flex-basis: 30%;
+}
+.about-col-1 img{
+    width: 100%;
+    border-radius: 15px;
+}
+.about-col-2{
+    flex-basis: 60%;
+}
+.sub-title{
+    font-size: 60px;
+    font-weight: 600;
+    color: #fff;
+}
+.sub-title p{
+    font-family: 'Times New Roman', Times, serif;
+}
+.tab-titles{
+    display: flex;
+    margin:20px 0 40px;
+}
+.tab-links{
+    margin-right: 50px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+}
+.tab-links::after{
+    content: '';
+    width: 0;
+    height: 3px;
+    background: #ff004f;
+    position: absolute;
+    left: 0;
+    bottom:-8px;
+    transition: 0.5s;
+}
+.tab-links.active-link::after{
+    width: 50%;
+}
+.tab-contents ul li{
+    list-style: none;
+    margin: 10px 0;
+}
+.tab-contents{
+    display: none;
+}
+.tab-contents.active-tab{
+    display:block ;
+}
+/*---services----*/
+.services-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(450px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.services-list div{
+    background: #262626;
+    padding: 40px;
+    font-size: 13px;
+    font-weight: 300;
+    border-radius: 10px;
+    transition: background 0.5s,tranform 0.5s;
+}
+.services-list div{
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+.services-list div h2{
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    font-family:Arial, Helvetica, sans-serif;
+    color:bisque;
+}
+.services-list div p{
+    font-family:'Times New Roman', Times, serif;
+    font-size: 30px;
+}
+.services-list div a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 12px;
+    margin-top: 20px;
+    display: inline-block;
+}
+.services-list div:hover{
+    background: #ff004f;
+    transform: translateY(-10px);
+}
+/*--achievement--*/
+#achievement{
+    padding: 50px 0;
+}
+.achievement-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.achievement{
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+.achievement img{
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.5s;
+}
+.layer {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), #ff004f);
+    border-radius: 10px;
+    position: absolute;
+    left: 0;
+    bottom: -100%; /* Start from below the image */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    transition: bottom 0.5s ease; /* Smooth scrolling effect */
+}
+
+.layer h3 {
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.achievement:hover .layer {
+    bottom: 0; /* Move to the top of the image */
+}
+.achievement:hover img{
+    transform: scale(1.1);
+}
+/*record*/
+#records {
+    margin-top: 30px;
+    background-color: black;
+    padding: 50px 0;
+
+}
+
+#records .container {
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+#records .sub-title {
+    font-size: 3rem;
+    color:white;
+    margin-bottom: 30px;
+}
+
+.records-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.record-item {
+    background-color: #686161;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.record-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.record-item h2 {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.record-item p {
+    font-size: 1rem;
+    color: wheat;
+    line-height: 1.5;
+}
+/*---work----*/
+.work-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(450px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.work-list div{
+    background: #262626;
+    padding: 40px;
+    font-size: 13px;
+    font-weight: 300;
+    border-radius: 10px;
+    transition: background 0.5s,tranform 0.5s;
+}
+.work-list div{
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+.work-list div h2{
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    font-family:Arial, Helvetica, sans-serif;
+    color:bisque;
+}
+.work-list div p{
+    font-family:'Times New Roman', Times, serif;
+    font-size: 30px;
+}
+.work-list div a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 12px;
+    margin-top: 20px;
+    display: inline-block;
+}
+.work-list div:hover{
+    background: #ff004f;
+    transform: translateY(-10px);
+}
+/* gallery8/
+/* Gallery Section */
+#image-gallery {
+    margin-top: 30px;
+    padding: 50px 0;
+    background-color: #403737;
+}
+
+.gallery-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.gallery-item {
+    min-width: 250px; /* Fixed width for each image */
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+/* Apply hover effect only to the hovered item */
+.gallery-item:hover {
+    transform: scale(1.1);
+}
+
+.gallery-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.gallery-container::-webkit-scrollbar-thumb {
+    background: #ff004f;
+    border-radius: 10px;
+}
+
+
+
+
+/* contact-*/
+.contact-left{
+flex-basis: 35%;
+}
+.contact-right{
+flex-basis: 60%
+} 
+.contact-left p{
+    margin-top: 30px;
+}
+.contact-right form{
+    width: 100%;
+}
+form input, form textarea{
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: #262626;
+    padding: 15px;
+    margin: 15px 0;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 6px;
+} 
+.copyright{
+    width: 100%;
+    text-align: center;
+    padding: 25px 0;
+    background: #262626;
+    font-weight: 300;
+    margin-top: 20px;
+}
+.social-media {
+    margin-top: 20px;
+  }
+  
+.social-media a {
+    font-size: 2.5rem; /* Adjust the size of the icons */
+    color: #ff007f; /* Change the color for Instagram */
+    margin: 0 10px; /* Add some spacing between the icons */
+    transition: transform 0.3s ease, color 0.3s ease; /* Add a hover effect */
+}
+
+.social-media a:hover {
+    transform: scale(1.2); /* Slight zoom effect on hover */
+    color: #1DA1F2; /* Change color on hover (e.g., Twitter's color) */
+}
+
+    </style>
+</head>
+<body>
+    <div id="header">
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="buss.html">Back</a></li>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="#about">About Me</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#Achievements">Awards</a></li>
+                    <li><a href="#records">Achievements</a></li>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#image-gallery">Image Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-text">
+                
+                <h1>Hi, I'm Ratan Tata </h1>
+                    
+                    <p>Businessman</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="about">
+        <div class="container">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="rta.avif" height="500">
+                </div>
+                <div class="about-col-2">
+                    <h1 class="sub-title">About Me</h1>
+                    <p>Hello, I am Ratan Tata,born on December 28, 1937, in Mumbai, India, into the Tata family, which has a long legacy of entrepreneurship and philanthropy. I have had the privilege of leading the Tata Group, one of India's most well-known business families, for many years. My journey with Tata began as a young man, and over time, I rose to serve as the Chairman of the Tata Group, a position I held from 1991 to 2012. Under my leadership, the Group expanded globally, acquiring iconic companies like Jaguar Land Rover and Corus Steel.<br>
+                        Throughout my career, I have strived to integrate the principles of ethics, integrity, and compassion into business practices. I believe in not just creating value for stakeholders, but also giving back to society, especially through the Group's focus on education, healthcare, and social welfare.
+                        </p>
+                    <div class="tab-titles">
+                        <p class="tab-links active-link " onclick="opentab('skills')">Skills</p>
+                        <p class="tab-links" onclick="opentab('education')">Education</p>
+                    </div>
+                    <div class="tab-contents active-tab" id="skills">
+                        <ul>
+                            <li>Leadership: Ratan Tata demonstrated remarkable leadership skills, steering the Tata Group through transformative changes, global acquisitions, and difficult challenges.</li>
+                            <li>Business Strategy & Innovation: Known for his strategic acumen, he led the Tata Group through significant expansions and acquisitions, such as Jaguar Land Rover and Corus Steel, both of which marked Tata’s global presence.</li>
+                            
+                        </ul>
+                    </div>
+                    <div class="tab-contents active-tab" id="education">
+                        <ul>
+                            <li>Bachelor’s degree in Architecture from Cornell University in the United States.</li>
+                            <li>Post-graduate degree in Management from Harvard Business School (Advanced Management Program)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="services">
+        <div class="container">
+            <h1 class="sub-title">My Services</h1>
+            <div class="services-list">
+                <div>
+                    <h2>PHILANTHROPY:</h2>
+                    <P>a staunch advocate of corporate social responsibility (CSR). He has been instrumental in the philanthropic work done by the Tata Trusts, which is one of the largest charitable organizations in India.</P>
+                </div>
+                <div>
+                    <h2>BOOSTING GLOBAL RECOGNITION FOR INDIAN BUSINESSES :</h2>
+                    <P>played a pivotal role in putting Indian industry on the global map, making Tata a symbol of trust and innovation worldwide.
+                    </P>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--achievements-->
+    <div id="Achievements">
+        <div class="container">
+            <h1 class="sub-title">My Awards</h1>
+            <div class="achievement-list">
+                <div class="achievement">
+                    <img src="rta1.jpeg" height="450">
+                    <div class="layer">
+                        <h3>Doctorate of Lierature </h3>
+                        <p>Received this award at the first special convocation 2022 of HSNC University in Mumbai in June 2022.</p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="rta2.jpeg" height="450">
+                    <div class="layer">
+                        <h3>Padma Awards</h3>
+                        <p>Received the  India's highest civilian honors Padma Bhushan (2008) and Padma Vibhushan (2020)
+                        </p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="rta3.jpeg" height="450">
+                    <div class="layer">
+                        <h3>Australians Highest Civilian Honor</h3>
+                        <p>Receivedthe award for the numerous work in company</p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="rta4.jpeg" height="450">
+                    <div class="layer">
+                        <h3>Business leader of the year(2016)</h3>
+                        <p>Awarded by The Economic Times for his outstanding leadership in transforming the Tata Group. </p>
+                    </div>
+                </div>
+    </div>
+    <!--Records-->
+    <!-- Records Section -->
+<div id="records">
+    <div class="container">
+        <h1 class="sub-title">My Achievements</h1>
+        <div class="records-container">
+            <div class="record-item">
+                <h2>Chairmanship of the Tata Group:</h2>
+                <p>Became the Chairman of Tata Group in 1991 and served until the retirement in 2012. Under my leadership, the group saw remarkable growth and diversification</p>
+            </div>
+            <div class="record-item">
+                <h2>Global Expansion</h2>
+                <p>Tata Group under my leadership became a globally recognized brand. Notably, led two of the biggest international acquisitions:</p>
+            </div>
+            <div class="record-item">
+                <h2>Jaguar Land Rover (2008)</h2>
+                <p>Tata Motors acquired the iconic British car brands.</p>
+            </div>
+            <div class="record-item">
+                <h2>Corus Steel (2007)</h2>
+                <p>Tata Steel acquired the UK-based steel company, making Tata Steel one of the largest steel producers in the world.</p>
+            </div>
+            <div class="record-item">
+                <h2>Tata Nano (2008)</h2>
+                <p>Tata introduced the world’s cheapest car, the Tata Nano, aimed at making car ownership affordable to India's middle class. While it had a mixed market reception, it was a bold innovation under his leadership.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="work">
+    <div class="container">
+        <h1 class="sub-title">My Works </h1>
+        <div class="work-list">
+            <div>
+                <h2><strong>Tata Group's Growth</strong></h2>
+                <P>From a small conglomerate with diverse interests, Ratan Tata transformed Tata Group into a global powerhouse with diverse verticals including IT, chemicals, steel, automotive, and hospitality.</P>
+            </div>
+            <div>
+                <h2><strong>Corporate Governance:</strong></h2>
+                <P>As a Rajya Sabha Member of Parliament, contributed to the development of sports infrastructure and policy-making.<br>
+                    Encouraged multi-sport initiatives to uplift budding talent in diverse disciplines.
+                </P>
+            </div>
+        </div>
+    </div>
+</div>
+    <!--image gallery-->
+    <div id="image-gallery">
+        <div class="container">
+            <h1 class="sub-title">Image Gallery</h1>
+                <div class="gallery-container">
+                    <div class="gallery-item">
+                    <img src="rt1.jpeg" alt="Gallery Image 1" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="rt2.jpeg" alt="Gallery Image 2" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="rt3.jpeg" alt="Gallery Image 3" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="rt4.jpeg" alt="Gallery Image 4" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="rtb.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="rt5.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="rt6.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="rt7.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="rt8.webp" alt="Gallery Image 5" height="300" width="100">
+            </div>
+        </div>
+    </div>
+</div>
+ <!-- -contact-->
+<div id="contact">
+<div class="container">
+<div class="row">
+<div class="contact-left">
+<h1 class="sub-title">Contact Me</h1>
+    <!-- Social Media Links -->
+    <div class="social-media">
+      <a href="https://www.instagram.com/ratantata/" target="_blank">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com/p/Ratan-Naval-Tata-100020241685951/" target="_blank">
+        <i class="fa-brands fa-facebook"></i>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body>
+</html>

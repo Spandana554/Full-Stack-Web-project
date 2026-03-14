@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukesh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+html{
+    scroll-behavior: smooth;
+}
+body {
+    background:#080808;
+    color: #fff;
+
+}
+
+/* Header and Navigation */
+#header {
+    width: 100%;
+    height:100vh;
+    background-image: url(mab.jpeg);
+    background-size: cover;
+    background-position: center;
+}
+.header-text p{
+    font-size: 30px;
+    margin-top: 15px;
+}
+.container{
+    padding: 10px 10%;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: wrap;
+}
+nav ul li {
+    display: inline-block;
+    list-style: none;
+    margin: 10px 20px;
+}
+nav ul li a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    position: relative;
+}
+nav ul li a::after{
+    content: '';
+    width: 0%;
+    height: 3px;
+    background: #ff004f;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition:0.5s;
+}
+nav ul li a:hover::after {
+   width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(to right, #4CAF50, #2E7D32);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+.header-text{
+    margin-top: 20%;
+    font-size: 30px;
+}
+.header-text h1{
+    font-size: 60px;
+    margin-top: 20px;
+}
+#about{
+    padding: 80px 0;
+    color: #ababab;
+}
+.row{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.about-col-1{
+    flex-basis: 30%;
+}
+.about-col-1 img{
+    width: 100%;
+    border-radius: 15px;
+}
+.about-col-2{
+    flex-basis: 60%;
+}
+.sub-title{
+    font-size: 60px;
+    font-weight: 600;
+    color: #fff;
+}
+.sub-title p{
+    font-family: 'Times New Roman', Times, serif;
+}
+.tab-titles{
+    display: flex;
+    margin:20px 0 40px;
+}
+.tab-links{
+    margin-right: 50px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+}
+.tab-links::after{
+    content: '';
+    width: 0;
+    height: 3px;
+    background: #ff004f;
+    position: absolute;
+    left: 0;
+    bottom:-8px;
+    transition: 0.5s;
+}
+.tab-links.active-link::after{
+    width: 50%;
+}
+.tab-contents ul li{
+    list-style: none;
+    margin: 10px 0;
+}
+.tab-contents{
+    display: none;
+}
+.tab-contents.active-tab{
+    display:block ;
+}
+/*---services----*/
+.services-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(450px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.services-list div{
+    background: #262626;
+    padding: 40px;
+    font-size: 13px;
+    font-weight: 300;
+    border-radius: 10px;
+    transition: background 0.5s,tranform 0.5s;
+}
+.services-list div{
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+.services-list div h2{
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    font-family:Arial, Helvetica, sans-serif;
+    color:bisque;
+}
+.services-list div p{
+    font-family:'Times New Roman', Times, serif;
+    font-size: 30px;
+}
+.services-list div a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 12px;
+    margin-top: 20px;
+    display: inline-block;
+}
+.services-list div:hover{
+    background: #ff004f;
+    transform: translateY(-10px);
+}
+/*--achievement--*/
+#achievement{
+    padding: 50px 0;
+}
+.achievement-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.achievement{
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+.achievement img{
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.5s;
+}
+.layer {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), #ff004f);
+    border-radius: 10px;
+    position: absolute;
+    left: 0;
+    bottom: -100%; /* Start from below the image */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    transition: bottom 0.5s ease; /* Smooth scrolling effect */
+}
+
+.layer h3 {
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.achievement:hover .layer {
+    bottom: 0; /* Move to the top of the image */
+}
+.achievement:hover img{
+    transform: scale(1.1);
+}
+/*record*/
+#records {
+    margin-top: 30px;
+    background-color: black;
+    padding: 50px 0;
+
+}
+
+#records .container {
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+#records .sub-title {
+    font-size: 3rem;
+    color:white;
+    margin-bottom: 30px;
+}
+
+.records-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.record-item {
+    background-color: #686161;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.record-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.record-item h2 {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.record-item p {
+    font-size: 1rem;
+    color: wheat;
+    line-height: 1.5;
+}
+/*---work----*/
+.work-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(450px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.work-list div{
+    background: #262626;
+    padding: 40px;
+    font-size: 13px;
+    font-weight: 300;
+    border-radius: 10px;
+    transition: background 0.5s,tranform 0.5s;
+}
+.work-list div{
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+.work-list div h2{
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    font-family:Arial, Helvetica, sans-serif;
+    color:bisque;
+}
+.work-list div p{
+    font-family:'Times New Roman', Times, serif;
+    font-size: 30px;
+}
+.work-list div a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 12px;
+    margin-top: 20px;
+    display: inline-block;
+}
+.work-list div:hover{
+    background: #ff004f;
+    transform: translateY(-10px);
+}
+/* gallery8/
+/* Gallery Section */
+#image-gallery {
+    margin-top: 30px;
+    padding: 50px 0;
+    background-color: #403737;
+}
+
+.gallery-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.gallery-item {
+    min-width: 250px; /* Fixed width for each image */
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+/* Apply hover effect only to the hovered item */
+.gallery-item:hover {
+    transform: scale(1.1);
+}
+
+.gallery-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.gallery-container::-webkit-scrollbar-thumb {
+    background: #ff004f;
+    border-radius: 10px;
+}
+
+
+/* contact-*/
+.contact-left{
+flex-basis: 35%;
+}
+.contact-right{
+flex-basis: 60%
+} 
+.contact-left p{
+    margin-top: 30px;
+}
+.contact-right form{
+    width: 100%;
+}
+form input, form textarea{
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: #262626;
+    padding: 15px;
+    margin: 15px 0;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 6px;
+} 
+.social-media {
+    margin-top: 20px;
+  }
+  
+.social-media a {
+    font-size: 2.5rem; /* Adjust the size of the icons */
+    color: #ff007f; /* Change the color for Instagram */
+    margin: 0 10px; /* Add some spacing between the icons */
+    transition: transform 0.3s ease, color 0.3s ease; /* Add a hover effect */
+}
+
+.social-media a:hover {
+    transform: scale(1.2); /* Slight zoom effect on hover */
+    color: #1DA1F2; /* Change color on hover (e.g., Twitter's color) */
+}
+
+    </style>
+</head>
+<body>
+    <div id="header">
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="buss.html">Back</a></li>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="#about">About Me</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#Achievements">Awards</a></li>
+                    <li><a href="#records">Achievements</a></li>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#image-gallery">Image Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-text">
+                
+                <h1>Hi, I'm Mukesh Ambani </h1>
+                    
+                    <p>Businessman</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="about">
+        <div class="container">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="mame.avif" height="500">
+                </div>
+                <div class="about-col-2">
+                    <h1 class="sub-title">About Me</h1>
+                    <p>Hello, I am Mukesh Ambani, born on April 19, 1957, in Aden, Yemen ,the eldest son of Dhirubhai Ambani, the founder of Reliance Industries, and Kokilaben Ambani. I'm the Chairman and Managing Director of Reliance Industries Limited (RIL), one of India’s leading conglomerates with a strong presence in sectors such as petrochemicals, refining, telecommunications, and retail.
+
+                        I began my journey with Reliance in 1981, under the visionary leadership of my father, Dhirubhai Ambani, who founded the company. I have had the privilege of leading RIL through periods of remarkable growth and diversification, from refining and petrochemicals to the establishment of Jio, our telecommunications and digital services venture that revolutionized India's digital landscape. Through Jio, we have brought affordable high-speed internet and digital services to millions of people, empowering them to connect, learn, and innovate.
+                        </p>
+                    <div class="tab-titles">
+                        <p class="tab-links active-link " onclick="opentab('skills')">Skills</p>
+                        <p class="tab-links" onclick="opentab('education')">Education</p>
+                    </div>
+                    <div class="tab-contents active-tab" id="skills">
+                        <ul>
+                            <li>Entrepreneurship & Leadership:demonstrated exceptional leadership in transforming Reliance Industries from a textile and petrochemical business into a global conglomerate</li>
+                            <li>Innovation and Technology:played a significant role in integrating new-age technologies into RIL’s operations, especially in telecom and retail.</li>
+                            
+                        </ul>
+                    </div>
+                    <div class="tab-contents active-tab" id="education">
+                        <ul>
+                            <li>Bachelor’s Degree in Chemical Engineering from the Institute of Chemical Technology (UDCT), Mumbai.</li>
+                            <li>MBA (Master of Business Administration) from Stanford University, though he left the program in 1981 to join his father in building Reliance Industries.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="services">
+        <div class="container">
+            <h1 class="sub-title">My Services</h1>
+            <div class="services-list">
+                <div>
+                    <h2>RELIANCE FOUNDATION:</h2>
+                    <P>Through Reliance Foundation, I support a wide range of social initiatives. The foundation focuses on education, healthcare, rural development, and disaster relief.</P>
+                </div>
+                <div>
+                    <h2>DRIVING INDIA'S ENGERGY SECURITY:</h2>
+                    <P>Focused on developing sustainable energy solutions, including investments in solar energy and hydrogen fuel.
+                    </P>
+                </div>
+                <div>
+                    <h2>BOOSTING ENTERTAINMENT AND SPORTS:</h2>
+                    <P>Acquired stakes in entertainment platforms and launched JioFiber, providing affordable broadband and OTT services.<BR>
+                        Promoted sports in India through Mumbai Indians (IPL franchise) and the Reliance Foundation Youth Sports initiative.</P>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--achievements-->
+    <div id="Achievements">
+        <div class="container">
+            <h1 class="sub-title">My Awards</h1>
+            <div class="achievement-list">
+                <div class="achievement">
+                    <img src="rta1.jpeg" height="450">
+                    <div class="layer">
+                        <h3>Padma Bhushan (2016) </h3>
+                        <p>Awarded India's third-highest civilian honor by the Government of India for the contributions to trade and industry.</p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="maa3.jpeg" height="450">
+                    <div class="layer">
+                        <h3>Asia Society leadership award</h3>
+                        <p>Received the the Asia Society leadership award
+                        </p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="maa2.jpeg" height="450">
+                    <div class="layer">
+                        <h3>Business Leader of the Year</h3>
+                        <p>Awarded by NDTV, acknowledging the significant contributions to Indian business and economy.</p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="maa4.jpeg" height="450">
+                    <div class="layer">
+                        <h3>Global Indian Award </h3>
+                        <p>Received this award from Prime Minister Manmohan Singh. </p>
+                    </div>
+                </div>
+    </div>
+    <!--Records-->
+    <!-- Records Section -->
+<div id="records">
+    <div class="container">
+        <h1 class="sub-title">My Achievements</h1>
+        <div class="records-container">
+            <div class="record-item">
+                <h2>Chairman and MD of Reliance Industries Limited (RIL):</h2>
+                <p>Been the Chairman and Managing Director of Reliance Industries since 2002. Under my leadership, Reliance has expanded from being a petrochemicals and refining company to a diversified global entity with interests in telecommunications, retail, and technology.</p>
+            </div>
+            <div class="record-item">
+                <h2>Launch of Reliance Jio (2016):</h2>
+                <p>One of the most significant achievements is the launch of Reliance Jio in 2016. Jio revolutionized India’s telecommunications industry by providing affordable high-speed internet and led to a sharp decline in data prices across the country.</p>
+            </div>
+            <div class="record-item">
+                <h2>Jaguar Land Rover (2008)</h2>
+                <p>Tata Motors acquired the iconic British car brands.</p>
+            </div>
+            <div class="record-item">
+                <h2>World’s Richest Individuals</h2>
+                <p>Consistently ranked among the richest individuals globally. In 2020, became the richest person in Asia</p>
+            </div>
+            <div class="record-item">
+                <h2>Reliance Jio’s Subscriber Growth:</h2>
+                <p>Reliance Jio has over 450 million subscribers, making it one of the world’s largest telecom operators by user base.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="work">
+    <div class="container">
+        <h1 class="sub-title">My Works </h1>
+        <div class="work-list">
+            <div>
+                <h2><strong>Reliance Jio’s Digital Transformation:</strong></h2>
+                <P>Jio revolutionized India’s internet market by providing affordable 4G services, and its growth has drastically increased internet penetration across the country.</P>
+            </div>
+            <div>
+                <h2><strong>Reliance Retail’s Growth:</strong></h2>
+                <P> Reliance Retail has expanded rapidly, covering categories such as consumer electronics, grocery, and fashion. It is now India’s largest retailer by revenue.
+                </P>
+            </div>
+        </div>
+    </div>
+</div>
+    <!--image gallery-->
+    <div id="image-gallery">
+        <div class="container">
+            <h1 class="sub-title">Image Gallery</h1>
+                <div class="gallery-container">
+                    <div class="gallery-item">
+                    <img src="ma.jpeg" alt="Gallery Image 1" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="ma2.jpeg" alt="Gallery Image 2" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="ma3.jpeg" alt="Gallery Image 3" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="ma4.jpeg" alt="Gallery Image 4" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="ma5.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="ma6.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="ma7.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="ma8.avif" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="ma9.webp" alt="Gallery Image 5" height="300" width="100">
+            </div>
+        </div>
+    </div>
+</div>
+ <!-- -contact-->
+<div id="contact">
+<div class="container">
+<div class="row">
+<div class="contact-left">
+<h1 class="sub-title">Contact Me</h1>
+    <!-- Social Media Links -->
+    <div class="social-media">
+      <a href="https://x.com/reliancegroup" target="_blank">
+        <i class="fa-brands fa-twitter"></i>
+      </a>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</body>
+</html>

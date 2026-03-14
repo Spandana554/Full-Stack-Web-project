@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saina</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+html{
+    scroll-behavior: smooth;
+}
+body {
+    background:#080808;
+    color: #fff;
+
+}
+
+/* Header and Navigation */
+#header {
+    width: 100%;
+    height:100vh;
+    background-image: url(snb.webp);
+    background-size: cover;
+    background-position: center;
+}
+.header-text p{
+    font-size: 30px;
+    margin-top: 15px;
+}
+.container{
+    padding: 10px 10%;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: wrap;
+}
+nav ul li {
+    display: inline-block;
+    list-style: none;
+    margin: 10px 20px;
+}
+nav ul li a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    position: relative;
+}
+nav ul li a::after{
+    content: '';
+    width: 0%;
+    height: 3px;
+    background: #ff004f;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition:0.5s;
+}
+nav ul li a:hover::after {
+   width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(to right, #4CAF50, #2E7D32);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+.header-text{
+    margin-top: 20%;
+    font-size: 22px;
+    margin-left: 650px;
+}
+.header-text h1{
+    font-size: 60px;
+    margin-top: 20px;
+}
+#about{
+    padding: 80px 0;
+    color: #ababab;
+}
+.row{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.about-col-1{
+    flex-basis: 30%;
+}
+.about-col-1 img{
+    width: 100%;
+    border-radius: 15px;
+}
+.about-col-2{
+    flex-basis: 60%;
+}
+.sub-title{
+    font-size: 60px;
+    font-weight: 600;
+    color: #fff;
+}
+.sub-title p{
+    font-family: 'Times New Roman', Times, serif;
+}
+.tab-titles{
+    display: flex;
+    margin:20px 0 40px;
+}
+.tab-links{
+    margin-right: 50px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+}
+.tab-links::after{
+    content: '';
+    width: 0;
+    height: 3px;
+    background: #ff004f;
+    position: absolute;
+    left: 0;
+    bottom:-8px;
+    transition: 0.5s;
+}
+.tab-links.active-link::after{
+    width: 50%;
+}
+.tab-contents ul li{
+    list-style: none;
+    margin: 10px 0;
+}
+.tab-contents{
+    display: none;
+}
+.tab-contents.active-tab{
+    display:block ;
+}
+/*---services----*/
+.services-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(450px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.services-list div{
+    background: #262626;
+    padding: 40px;
+    font-size: 13px;
+    font-weight: 300;
+    border-radius: 10px;
+    transition: background 0.5s,tranform 0.5s;
+}
+.services-list div{
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+.services-list div h2{
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    font-family:Arial, Helvetica, sans-serif;
+    color:bisque;
+}
+.services-list div p{
+    font-family:'Times New Roman', Times, serif;
+    font-size: 30px;
+}
+.services-list div a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 12px;
+    margin-top: 20px;
+    display: inline-block;
+}
+.services-list div:hover{
+    background: #ff004f;
+    transform: translateY(-10px);
+}
+/*--achievement--*/
+#achievement{
+    padding: 50px 0;
+}
+.achievement-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.achievement{
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+.achievement img{
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.5s;
+}
+.layer {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), #ff004f);
+    border-radius: 10px;
+    position: absolute;
+    left: 0;
+    bottom: -100%; /* Start from below the image */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    transition: bottom 0.5s ease; /* Smooth scrolling effect */
+}
+
+.layer h3 {
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.achievement:hover .layer {
+    bottom: 0; /* Move to the top of the image */
+}
+.achievement:hover img{
+    transform: scale(1.1);
+}
+/*record*/
+#records {
+    margin-top: 30px;
+    background-color: black;
+    padding: 50px 0;
+
+}
+
+#records .container {
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+#records .sub-title {
+    font-size: 3rem;
+    color:white;
+    margin-bottom: 30px;
+}
+
+.records-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.record-item {
+    background-color: #686161;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.record-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.record-item h2 {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.record-item p {
+    font-size: 1rem;
+    color: wheat;
+    line-height: 1.5;
+}
+
+/* gallery8/
+/* Gallery Section */
+#image-gallery {
+    margin-top: 30px;
+    padding: 50px 0;
+    background-color: #403737;
+}
+
+.gallery-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.gallery-item {
+    min-width: 250px; /* Fixed width for each image */
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+/* Apply hover effect only to the hovered item */
+.gallery-item:hover {
+    transform: scale(1.1);
+}
+
+.gallery-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.gallery-container::-webkit-scrollbar-thumb {
+    background: #ff004f;
+    border-radius: 10px;
+}
+
+/*video-*/
+#video-section {
+    margin-top: 50px;
+}
+.video-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+video {
+    max-width: 100%;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+}
+
+
+/* contact-*/
+.contact-left{
+flex-basis: 35%;
+}
+.contact-right{
+flex-basis: 60%
+} 
+.contact-left p{
+    margin-top: 30px;
+}
+.contact-right form{
+    width: 100%;
+}
+form input, form textarea{
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: #262626;
+    padding: 15px;
+    margin: 15px 0;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 6px;
+} 
+.copyright{
+    width: 100%;
+    text-align: center;
+    padding: 25px 0;
+    background: #262626;
+    font-weight: 300;
+    margin-top: 20px;
+}
+.social-media {
+    margin-top: 20px;
+  }
+  
+.social-media a {
+    font-size: 2.5rem; /* Adjust the size of the icons */
+    color: #ff007f; /* Change the color for Instagram */
+    margin: 0 10px; /* Add some spacing between the icons */
+    transition: transform 0.3s ease, color 0.3s ease; /* Add a hover effect */
+}
+
+.social-media a:hover {
+    transform: scale(1.2); /* Slight zoom effect on hover */
+    color: #1DA1F2; /* Change color on hover (e.g., Twitter's color) */
+}
+
+    </style>
+</head>
+<body>
+    <div id="header">
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="#header">Home</a></li>
+                    <li><a href="#about">About Me</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#Achievements">Achievement</a></li>
+                    <li><a href="#gallery">Image Gallery</a></li>
+                    <li><a href="#video-section">Video</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-text">
+                
+                <h1>Hi, I'm Saina Nehwal
+                    <br>
+                    from India</h1>
+                    <p>Badminton Player</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="about">
+        <div class="container">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="saa.jpeg" height="500">
+                </div>
+                <div class="about-col-2">
+                    <h1 class="sub-title">About Me</h1>
+                    <p>Hello! I am Saina Nehwal, a professional badminton player and one of India’s most celebrated athletes. I began my journey in badminton inspired by my parents, both former players, and worked tirelessly to make my mark. I am honored to be the first Indian woman to achieve the World No. 1 ranking and the first Indian to win an Olympic badminton medal with my bronze at the 2012 London Olympics. My journey has been filled with milestones, including gold medals at the Commonwealth Games and over 24 international titles to my name.
+
+                        Beyond the court, I aim to inspire young athletes across India to chase their dreams fearlessly. Badminton has been my passion and life’s purpose, and every achievement drives me to keep pushing boundaries and making my country proud.
+                        </p>
+                    <div class="tab-titles">
+                        <p class="tab-links active-link " onclick="opentab('skills')">Skills</p>
+                        <p class="tab-links" onclick="opentab('education')">Education</p>
+                    </div>
+                    <div class="tab-contents active-tab" id="skills">
+                        <ul>
+                            <li>Strong mental resilience and ability to perform under pressure in high-stakes tournaments</li>
+                            <li>Excellent strategy and game analysis to adapt against top opponents</li>
+                            <li>Badminton techniques including footwork, agility, and precision.</li>
+                            <li>Leadership and teamwork skills</li>
+                        </ul>
+                    </div>
+                    <div class="tab-contents active-tab" id="education">
+                        <ul>
+                            <li>Completed schooling at St. Ann's College for Women, Mehdipatnam, Hyderabad.</li>
+                            <li>Balanced academics with rigorous badminton training under renowned coaches like Pullela Gopichand.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="services">
+        <div class="container">
+            <h1 class="sub-title">My Services</h1>
+            <div class="services-list">
+                <div>
+                    <h2>ADVOCACY FOR SPORTS DEVELOPMENT:</h2>
+                    <P>I actively support initiatives and campaigns to improve sports infrastructure, promote inclusivity in sports, and encourage youth participation, especially for young girls in badminton.</P>
+                </div>
+                <div>
+                    <h2>BRAND COLLABORATIONS AND PROMOTIONS:</h2>
+                    <P>As a global athlete, I partner with brands that align with my values to promote health, fitness, and empowerment.
+                    </P>
+                </div>
+                <div>
+                    <h2>BADMINTON TRAINING AND MENTORSHIP:</h2>
+                    <P>I share my expertise with aspiring players through training programs and mentorship. From improving techniques to developing a strong mental game, I guide athletes to excel both on and off the court.</P>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--achievements-->
+    <div id="Achievements">
+        <div class="container">
+            <h1 class="sub-title">My Achievements</h1>
+            <div class="achievement-list">
+                <div class="achievement">
+                    <img src="sna1.webp" height="450">
+                    <div class="layer">
+                        <h3> Olympic Medal(2012)</h3>
+                        <p>First Indian female badminton player to win a medal at the London Olympics</p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="sna2.jpeg" height="450">
+                    <div class="layer">
+                        <h3>Rajiv Gandhi Khel Ratna Award(2010)</h3>
+                        <p>Awarded this prestigious sports honor in recognition of the achievements in badminton.
+                        </p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="sna3.jpeg" height="450">
+                    <div class="layer">
+                        <h3>Commonwealth Games</h3>
+                        <p>Won the gold medal in women's singles at the 2010,2018 Commonwealth Games</p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="sna4.jpeg" height="450">
+                    <div class="layer">
+                        <h3> Padma Awards</h3>
+                        <p>Received Padma Shri (2010) and Padma Bhushan (2016) awards. </p>
+                    </div>
+                </div>
+    </div>
+     <!-- Records Section -->
+<div id="records">
+    <div class="container">
+        <h1 class="sub-title">My Records</h1>
+        <div class="records-container">
+            <div class="record-item">
+                <h2>Olympic Medal (2012)</h2>
+                <p>Became the first Indian female badminton player to win an Olympic medal (bronze) at the 2012 London Olympics.</p>
+            </div>
+            <div class="record-item">
+                <h2>World No. 1 Ranking (2015)</h2>
+                <p>Became the first Indian woman to achieve the World No. 1 ranking in badminton (April 2015).</p>
+            </div>
+            <div class="record-item">
+                <h2>BWF Super Series Titles</h2>
+                <p>claimed 10 BWF Super Series titles, including the prestigious 2009 Indonesia Open and 2010 Singapore Open.</p>
+            </div>
+        </div>
+    </div>
+</div>
+    <!--image gallery-->
+    <div id="image-gallery">
+        <div class="container">
+            <h1 class="sub-title">Image Gallery</h1>
+                <div class="gallery-container">
+                    <div class="gallery-item">
+                    <img src="sn.avif" alt="Gallery Image 1" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="sn1.jpeg" alt="Gallery Image 2" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="sn2.jpeg" alt="Gallery Image 3" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="sn3.jpeg" alt="Gallery Image 4" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="sn4.webp" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="sn5.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="sn6.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="sn7.avif" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="sn8.webp" alt="Gallery Image 5" height="300" width="100">
+            </div>
+        </div>
+    </div>
+</div>
+<!--video -->
+<div id="video-section">
+    <div class="container">
+        <h1 class="sub-title">Video Gallery</h1>
+        <div class="video-container">
+            <video width="700" height="360" controls>
+                <source src="saina.n.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+</div>
+<div id="contact">
+    <div class="container">
+      <div class="row">
+        <div class="contact-left">
+          <h1 class="sub-title">Contact Me</h1>
+          <!-- Social Media Links for Saina Nehwal -->
+          <div class="social-media">
+            <a href="https://www.instagram.com/nehwalsaina" target="_blank">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://twitter.com/NSaina" target="_blank">
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+    /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+html{
+    scroll-behavior: smooth;
+}
+body {
+    background:#080808;
+    color: #fff;
+
+}
+
+/* Header and Navigation */
+#header {
+    width: 100%;
+    height:100vh;
+    background-image: url(mkb.jpeg);
+    background-size: cover;
+    background-position: center;
+}
+.header-text p{
+    font-size: 30px;
+    margin-top: 15px;
+}
+.container{
+    padding: 10px 10%;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: wrap;
+}
+nav ul li {
+    display: inline-block;
+    list-style: none;
+    margin: 10px 20px;
+}
+nav ul li a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    position: relative;
+}
+nav ul li a::after{
+    content: '';
+    width: 0%;
+    height: 3px;
+    background: #ff004f;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition:0.5s;
+}
+nav ul li a:hover::after {
+   width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(to right, #4CAF50, #2E7D32);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+.header-text{
+    margin-top: 20%;
+    font-size: 30px;
+}
+.header-text h1{
+    font-size: 60px;
+    margin-top: 20px;
+}
+#about{
+    padding: 80px 0;
+    color: #ababab;
+}
+.row{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.about-col-1{
+    flex-basis: 30%;
+}
+.about-col-1 img{
+    width: 100%;
+    border-radius: 15px;
+}
+.about-col-2{
+    flex-basis: 60%;
+}
+.sub-title{
+    font-size: 60px;
+    font-weight: 600;
+    color: #fff;
+}
+.sub-title p{
+    font-family: 'Times New Roman', Times, serif;
+}
+.tab-titles{
+    display: flex;
+    margin:20px 0 40px;
+}
+.tab-links{
+    margin-right: 50px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+}
+.tab-links::after{
+    content: '';
+    width: 0;
+    height: 3px;
+    background: #ff004f;
+    position: absolute;
+    left: 0;
+    bottom:-8px;
+    transition: 0.5s;
+}
+.tab-links.active-link::after{
+    width: 50%;
+}
+.tab-contents ul li{
+    list-style: none;
+    margin: 10px 0;
+}
+.tab-contents{
+    display: none;
+}
+.tab-contents.active-tab{
+    display:block ;
+}
+/*---services----*/
+.services-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(450px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.services-list div{
+    background: #262626;
+    padding: 40px;
+    font-size: 13px;
+    font-weight: 300;
+    border-radius: 10px;
+    transition: background 0.5s,tranform 0.5s;
+}
+.services-list div{
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+.services-list div h2{
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    font-family:Arial, Helvetica, sans-serif;
+    color:bisque;
+}
+.services-list div p{
+    font-family:'Times New Roman', Times, serif;
+    font-size: 30px;
+}
+.services-list div a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 12px;
+    margin-top: 20px;
+    display: inline-block;
+}
+.services-list div:hover{
+    background: #ff004f;
+    transform: translateY(-10px);
+}
+/*--achievement--*/
+#achievement{
+    padding: 50px 0;
+}
+.achievement-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.achievement{
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+.achievement img{
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.5s;
+}
+.layer {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), #ff004f);
+    border-radius: 10px;
+    position: absolute;
+    left: 0;
+    bottom: -100%; /* Start from below the image */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    transition: bottom 0.5s ease; /* Smooth scrolling effect */
+}
+
+.layer h3 {
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.achievement:hover .layer {
+    bottom: 0; /* Move to the top of the image */
+}
+.achievement:hover img{
+    transform: scale(1.1);
+}
+/*record*/
+#records {
+    margin-top: 30px;
+    background-color: black;
+    padding: 50px 0;
+
+}
+
+#records .container {
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+#records .sub-title {
+    font-size: 3rem;
+    color:white;
+    margin-bottom: 30px;
+}
+
+.records-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.record-item {
+    background-color: #686161;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.record-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.record-item h2 {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.record-item p {
+    font-size: 1rem;
+    color: wheat;
+    line-height: 1.5;
+}
+
+/* gallery8/
+/* Gallery Section */
+#image-gallery {
+    margin-top: 30px;
+    padding: 50px 0;
+    background-color: #403737;
+}
+
+.gallery-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.gallery-item {
+    min-width: 250px; /* Fixed width for each image */
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+/* Apply hover effect only to the hovered item */
+.gallery-item:hover {
+    transform: scale(1.1);
+}
+
+.gallery-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.gallery-container::-webkit-scrollbar-thumb {
+    background: #ff004f;
+    border-radius: 10px;
+}
+
+/*video-*/
+#video-section {
+    margin-top: 50px;
+}
+.video-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+video {
+    max-width: 100%;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+}
+
+
+/* contact-*/
+.contact-left{
+flex-basis: 35%;
+}
+.contact-right{
+flex-basis: 60%
+} 
+.contact-left p{
+    margin-top: 30px;
+}
+.contact-right form{
+    width: 100%;
+}
+form input, form textarea{
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: #262626;
+    padding: 15px;
+    margin: 15px 0;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 6px;
+} 
+.copyright{
+    width: 100%;
+    text-align: center;
+    padding: 25px 0;
+    background: #262626;
+    font-weight: 300;
+    margin-top: 20px;
+}
+.social-media {
+    margin-top: 20px;
+  }
+  
+.social-media a {
+    font-size: 2.5rem; /* Adjust the size of the icons */
+    color: #ff007f; /* Change the color for Instagram */
+    margin: 0 10px; /* Add some spacing between the icons */
+    transition: transform 0.3s ease, color 0.3s ease; /* Add a hover effect */
+}
+
+.social-media a:hover {
+    transform: scale(1.2); /* Slight zoom effect on hover */
+    color: #1DA1F2; /* Change color on hover (e.g., Twitter's color) */
+}
+
+</style>
+</head>
+<body>
+    <div id="header">
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="sports.html">Back</a></li>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="#about">About Me</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#Achievements">Achievement</a></li>
+                    <li><a href="#records">Records</a></li>
+                    <li><a href="#image-gallery">Image Gallery</a></li>
+                    <li><a href="#video-section">Video</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-text">
+                
+                <h1>Hi, I'm Mary Kom</h1>
+                    <p>Boxer</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="about">
+        <div class="container">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="mka1.webp" height="550">
+                </div>
+                <div class="about-col-2">
+                    <h1 class="sub-title">About Me</h1>
+                    <p>Hello, I am Mary Kom, a proud Indian boxer from Manipur. I began my boxing journey at the age of 6, inspired by my father and the need to support my family. Over the years, I have faced numerous challenges, but my passion for boxing has kept me going. I am a six-time World Boxing Champion and an Olympic bronze medalist. My achievements in boxing have made me a role model for many, and I hope to inspire young athletes, especially women, to pursue their dreams and break barriers. Boxing has taught me discipline, perseverance, and the importance of never giving up. I'm grateful for all the opportunities I’ve had to represent my country and to bring pride to India through my sport.
+                        </p>
+                    <div class="tab-titles">
+                        <p class="tab-links active-link " onclick="opentab('skills')">Skills</p>
+                        <p class="tab-links" onclick="opentab('education')">Education</p>
+                    </div>
+                    <div class="tab-contents active-tab" id="skills">
+                        <ul>
+                            <li>Boxing Expertise: Has a versatile and aggressive boxer, known for the speed, stamina, and tactical brilliance</li>
+                            <li>Endurance and Discipline:Has shown remarkable endurance and mental strength, both in training and in international competition.</li>
+                            <li>Technical Mastery:skills in footwork, defensive techniques, and offensive strategies are highly developed, making me a tough opponent in the ring.</li>
+                        </ul>
+                    </div>
+                    <div class="tab-contents active-tab" id="education">
+                        <ul>
+                            <li>completed her schooling at Loktak Christian Model High School, Moirang, Manipur.</li>
+                            <li>Pursued a Bachelor’s degree in Arts from Churachandpur College in Manipur.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="services">
+        <div class="container">
+            <h1 class="sub-title">My Services</h1>
+            <div class="services-list">
+                <div>
+                    <h2>MENTORING AND INSPIRING:</h2>
+                    <P>Involved in mentoring young athletes, especially aspiring women boxers. I encourage women to take up boxing and sports in general, breaking the barriers of gender discrimination.</P>
+                </div>
+                <div>
+                    <h2>SOCIAL ADVOCACY:</h2>
+                    <P>Worked towards empowering women and promoting gender equality, particularly in sports.
+                    </P>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--achievements-->
+    <div id="Achievements">
+        <div class="container">
+            <h1 class="sub-title">My Achievements</h1>
+            <div class="achievement-list">
+                <div class="achievement">
+                    <img src="mka.webp" height="450">
+                    <div class="layer">
+                        <h3>World Championship Titles</h3>
+                        <p>Holds the record for the six  World Championship titles and only women to win</p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="mka2.jpeg" height="450">
+                    <div class="layer">
+                        <h3>London Olympics(2012)</h3>
+                        <p>Won the Bronze Medal at the 2012 London Olympics in the women's flyweight category (51 kg)
+                        </p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="mka3.webp" height="450">
+                    <div class="layer">
+                        <h3>Commonwealth Games</h3>
+                        <p>Gold Medal at the 2018 Commonwealth Games in the 48 kg category.</p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="mka4.webp" height="450">
+                    <div class="layer">
+                        <h3>Padma Awards</h3>
+                        <p> India’s third and fourth highest civilian award Padma Bhushan (2013) and Padma Shri (2006) for the contributions to the field of sports. </p>
+                    </div>
+                </div>
+            </div>
+    <!--image gallery-->
+    <div id="image-gallery">
+        <div class="container">
+            <h1 class="sub-title">Image Gallery</h1>
+                <div class="gallery-container">
+                    <div class="gallery-item">
+                    <img src="mk.jpeg" alt="Gallery Image 1" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="mk8.webp" alt="Gallery Image 2" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="mk2.jpeg" alt="Gallery Image 3" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="mk3.avif" alt="Gallery Image 4" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="mk4.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="mk5.webp" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="mk6.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="mk7.webp" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="mk9.avif" alt="Gallery Image 5" height="300" width="100">
+            </div>
+        </div>
+    </div>
+</div>
+<!--video -->
+<div id="video-section">
+    <div class="container">
+        <h1 class="sub-title">Video Gallery</h1>
+        <div class="video-container">
+            <video width="700" height="360" controls>
+                <source src="Mkbv.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+</div>
+ <!-- -contact-->
+ <div id="contact">
+    <div class="container">
+      <div class="row">
+        <div class="contact-left">
+          <h1 class="sub-title">Contact Me</h1>
+          <!-- Social Media Links for Mary Kom -->
+          <div class="social-media">
+            <a href="https://www.instagram.com/marykom_" target="_blank">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://twitter.com/MangteC" target="_blank">
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</body>
+</html>

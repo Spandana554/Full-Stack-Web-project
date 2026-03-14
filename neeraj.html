@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Website</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+html{
+    scroll-behavior: smooth;
+}
+body {
+    background:#080808;
+    color: #fff;
+
+}
+
+/* Header and Navigation */
+#header {
+    width: 100%;
+    height:100vh;
+    background-image: url(ncb.webp);
+    background-size: cover;
+    background-position: center;
+}
+.header-text p{
+    font-size: 30px;
+    margin-top: 15px;
+}
+.container{
+    padding: 10px 10%;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: wrap;
+}
+nav ul li {
+    display: inline-block;
+    list-style: none;
+    margin: 10px 20px;
+}
+nav ul li a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    position: relative;
+}
+nav ul li a::after{
+    content: '';
+    width: 0%;
+    height: 3px;
+    background: #ff004f;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition:0.5s;
+}
+nav ul li a:hover::after {
+   width: 100%;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(to right, #4CAF50, #2E7D32);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+.header-text{
+    margin-top: 30%;
+    font-size: 22px;
+    margin-left: 0%;
+    
+   
+}
+.header-text h1{
+    font-size: 60px;
+    margin-top: 20px;
+}
+#about{
+    padding: 80px 0;
+    color: #ababab;
+}
+.row{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+.about-col-1{
+    flex-basis: 30%;
+}
+.about-col-1 img{
+    width: 100%;
+    border-radius: 15px;
+}
+.about-col-2{
+    flex-basis: 60%;
+}
+.sub-title{
+    font-size: 60px;
+    font-weight: 600;
+    color: #fff;
+}
+.sub-title p{
+    font-family: 'Times New Roman', Times, serif;
+}
+.tab-titles{
+    display: flex;
+    margin:20px 0 40px;
+}
+.tab-links{
+    margin-right: 50px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+}
+.tab-links::after{
+    content: '';
+    width: 0;
+    height: 3px;
+    background: #ff004f;
+    position: absolute;
+    left: 0;
+    bottom:-8px;
+    transition: 0.5s;
+}
+.tab-links.active-link::after{
+    width: 50%;
+}
+.tab-contents ul li{
+    list-style: none;
+    margin: 10px 0;
+}
+.tab-contents{
+    display: none;
+}
+.tab-contents.active-tab{
+    display:block ;
+}
+/*---services----*/
+.services-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(450px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.services-list div{
+    background: #262626;
+    padding: 40px;
+    font-size: 13px;
+    font-weight: 300;
+    border-radius: 10px;
+    transition: background 0.5s,tranform 0.5s;
+}
+.services-list div{
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+.services-list div h2{
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    font-family:Arial, Helvetica, sans-serif;
+    color:bisque;
+}
+.services-list div p{
+    font-family:'Times New Roman', Times, serif;
+    font-size: 30px;
+}
+.services-list div a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 12px;
+    margin-top: 20px;
+    display: inline-block;
+}
+.services-list div:hover{
+    background: #ff004f;
+    transform: translateY(-10px);
+}
+/*--achievement--*/
+#achievement{
+    padding: 50px 0;
+}
+.achievement-list{
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    grid-gap:40px;
+    margin-top: 50px;
+}
+.achievement{
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+.achievement img{
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+    transition: transform 0.5s;
+}
+.layer {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), #ff004f);
+    border-radius: 10px;
+    position: absolute;
+    left: 0;
+    bottom: -100%; /* Start from below the image */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    text-align: center;
+    transition: bottom 0.5s ease; /* Smooth scrolling effect */
+}
+
+.layer h3 {
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.achievement:hover .layer {
+    bottom: 0; /* Move to the top of the image */
+}
+.achievement:hover img{
+    transform: scale(1.1);
+}
+/*record*/
+#records {
+    margin-top: 30px;
+    background-color: black;
+    padding: 50px 0;
+
+}
+
+#records .container {
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+#records .sub-title {
+    font-size: 3rem;
+    color:white;
+    margin-bottom: 30px;
+}
+
+.records-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.record-item {
+    background-color: #686161;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.record-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.record-item h2 {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.record-item p {
+    font-size: 1rem;
+    color: wheat;
+    line-height: 1.5;
+}
+
+/* gallery8/
+/* Gallery Section */
+#image-gallery {
+    margin-top: 30px;
+    padding: 50px 0;
+    background-color: #403737;
+}
+
+.gallery-container {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 10px 0;
+}
+
+.gallery-item {
+    min-width: 250px; /* Fixed width for each image */
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.gallery-item img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+/* Apply hover effect only to the hovered item */
+.gallery-item:hover {
+    transform: scale(1.1);
+}
+
+.gallery-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.gallery-container::-webkit-scrollbar-thumb {
+    background: #ff004f;
+    border-radius: 10px;
+}
+
+/*video-*/
+#video-section {
+    margin-top: 50px;
+}
+.video-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+video {
+    max-width: 100%;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+}
+
+
+/* contact-*/
+.contact-left{
+flex-basis: 35%;
+}
+.contact-right{
+flex-basis: 60%
+} 
+.contact-left p{
+    margin-top: 30px;
+}
+.contact-right form{
+    width: 100%;
+}
+form input, form textarea{
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: #262626;
+    padding: 15px;
+    margin: 15px 0;
+    color: #fff;
+    font-size: 18px;
+    border-radius: 6px;
+} 
+.copyright{
+    width: 100%;
+    text-align: center;
+    padding: 25px 0;
+    background: #262626;
+    font-weight: 300;
+    margin-top: 20px;
+}
+.social-media {
+    margin-top: 20px;
+  }
+  
+.social-media a {
+    font-size: 2.5rem; /* Adjust the size of the icons */
+    color: #ff007f; /* Change the color for Instagram */
+    margin: 0 10px; /* Add some spacing between the icons */
+    transition: transform 0.3s ease, color 0.3s ease; /* Add a hover effect */
+}
+
+.social-media a:hover {
+    transform: scale(1.2); /* Slight zoom effect on hover */
+    color: #1DA1F2; /* Change color on hover (e.g., Twitter's color) */
+}
+
+    </style>
+</head>
+<body>
+    <div id="header">
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="sports.html">Back</a></li>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="#about">About Me</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#Achievements">Achievement</a></li>
+                    <li><a href="#records">Records</a></li>
+                    <li><a href="#image-gallery">Image Gallery</a></li>
+                    <li><a href="#video-section">Video</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-text">
+                
+                <h1>Hi, I'm Neeraj Chopra
+                    <br>
+                    from India</h1>
+                    <p>Javelin Thrower</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="about">
+        <div class="container">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="nca.webp" height="500">
+                </div>
+                <div class="about-col-2">
+                    <h1 class="sub-title">About Me</h1>
+                    <p>Hi, I’m Neeraj Chopra, a professional athlete and Olympic gold medalist specializing in javelin throw. Born on December 24, 1997, in Khandra, Haryana, I’ve always believed in the power of dedication and hard work. My journey from a small village to the world stage has been one of passion, resilience, and unwavering belief in my dreams. Representing India on the global stage is more than just a career—it’s my mission to inspire millions.
+                        </p>
+                    <div class="tab-titles">
+                        <p class="tab-links active-link " onclick="opentab('skills')">Skills</p>
+                        <p class="tab-links" onclick="opentab('education')">Education</p>
+                    </div>
+                    <div class="tab-contents active-tab" id="skills">
+                        <ul>
+                            <li>Proficient in javelin throw techniques and strategies</li>
+                            <li>Years of rigorous training and self-discipline</li>
+                            <li>Mental Toughness: Staying composed and focused under pressure during competitions</li>
+                            <li>Leadership and teamwork skills</li>
+                        </ul>
+                    </div>
+                    <div class="tab-contents active-tab" id="education">
+                        <ul>
+                            <li> Completed schooling at DAV High School in Panipat, Haryana</li>
+                            <li>Bachelor of Arts from Lovely Professional University (LPU)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="services">
+        <div class="container">
+            <h1 class="sub-title">My Services</h1>
+            <div class="services-list">
+                <div>
+                    <h2>MOTIVATIONAL SPEAKER:</h2>
+                    <P>Sharing my story and inspiring young athletes to chase their dreams.</P>
+                </div>
+                <div>
+                    <h2>BRAND AMBASSADOR:</h2>
+                    <P>Representing leading brands to promote health, fitness, and sportsmanship.
+                    </P>
+                </div>
+                <div>
+                    <h2>WORKSHOPS AND TRAINING: </h2>
+                    <P>Conducting sessions on javelin techniques and mental preparation for competitions.</P>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--achievements-->
+    <div id="Achievements">
+        <div class="container">
+            <h1 class="sub-title">My Achievements</h1>
+            <div class="achievement-list">
+                <div class="achievement">
+                    <img src="nca1.jpeg" height="450">
+                    <div class="layer">
+                        <h3> Tokyo Olympics (2020)</h3>
+                        <p>First Indian to win a gold medal in athletics with a historic throw of 87.58 meters.</p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="nca2.webp" height="450">
+                    <div class="layer">
+                        <h3>Asian Games (2018)</h3>
+                        <p>Gold medalist with a record throw of 88.06 meters.
+                        </p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="nca3.avif" height="450">
+                    <div class="layer">
+                        <h3>Major Dhyan Chand Khel Ratna Award</h3>
+                        <p>Was conferred upon me in 2021 in recognition of my historic gold medal win at the Tokyo 2020 Olympics and my contributions to Indian athletics.</p>
+                    </div>
+                </div>
+                <div class="achievement">
+                    <img src="nca4.jpeg" height="450">
+                    <div class="layer">
+                        <h3> Padma Shri</h3>
+                        <p>Received Padma Shri (2010) award. </p>
+                    </div>
+                </div>
+    </div>
+     <!-- Records Section -->
+<div id="records">
+    <div class="container">
+        <h1 class="sub-title">My Records</h1>
+        <div class="records-container">
+            <div class="record-item">
+                <h2>National Record</h2>
+                <p>Set multiple national records in the javelin throw.</p>
+            </div>
+            <div class="record-item">
+                <h2>World Championships</h2>
+                <p>Became the first Indian to win a gold medal at the World Athletics Championships in 2023</p>
+            </div>
+            <div class="record-item">
+                <h2>Asian Games Record</h2>
+                <p>Set a new Asian Games record in 2018 with a throw of 88.06 meters, outperforming all other Indian athletes in the competition’s history.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+    <!--image gallery-->
+    <div id="image-gallery">
+        <div class="container">
+            <h1 class="sub-title">Image Gallery</h1>
+                <div class="gallery-container">
+                    <div class="gallery-item">
+                    <img src="nc1.avif" alt="Gallery Image 1" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="nc2.avif" alt="Gallery Image 2" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="nc3.jpeg" alt="Gallery Image 3" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="nc4.avif" alt="Gallery Image 4" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="nc5.webp" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="nc6.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="nc7.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="nc8.webp" alt="Gallery Image 5" height="300" width="100">
+            </div>
+            <div class="gallery-item">
+                <img src="nc9.jpeg" alt="Gallery Image 5" height="300" width="100">
+            </div>
+        </div>
+    </div>
+</div>
+<!--video -->
+<div id="video-section">
+    <div class="container">
+        <h1 class="sub-title">Video Gallery</h1>
+        <div class="video-container">
+            <video width="700" height="360" controls>
+                <source src="sachin2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+</div>
+ <!-- -contact-->
+<div id="contact">
+<div class="container">
+<div class="row">
+<div class="contact-left">
+<h1 class="sub-title">Contact Me</h1>
+<p>Sainanehwalteam@gmail.com.</p>
+<div class="social-icons">
+    <a href="https://facebook.com/"><i class="fab fa-facebook"></i></a>
+    <a href="#"><i class='bx bxl-twitter'></i></a>
+    <a href="#"><i class='bx bxl-instagram'></i></a>
+    <a href=""><i class="fa fa-linkedin"></i></a>
+</div>
+</div>
+</div>
+</body>
+</html>
